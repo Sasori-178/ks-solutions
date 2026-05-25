@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KS Solutions — Web Development Agency</title>
+<meta name="description" content="KS Solutions — Full-stack web development, custom applications, and digital systems engineered for performance and scale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Epilogue:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0b0b0b;--paper:#f2f0e8;--mid:#1c1c1c;
+  --muted:#5a5a5a;--faint:#d4d2c8;
+  --mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:'Epilogue',sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+
+/* NAV */
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 2.5rem;border-bottom:1px solid #1e1e1e;
+  background:rgba(11,11,11,0.92);backdrop-filter:blur(12px);
+  position:fixed;top:0;left:0;right:0;z-index:100;
+}
+.nl{display:flex;align-items:center;gap:10px}
+.nl-logo{width:32px;height:32px;filter:invert(1);object-fit:contain}
+.nl-name{font-family:var(--mono);font-size:12px;letter-spacing:0.12em;color:#777}
+.nl-name b{color:var(--paper)}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:12px;color:#555;letter-spacing:0.06em;transition:color .2s}
+.nav-links a:hover{color:var(--paper)}
+.nav-btn{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;padding:.55rem 1.2rem;background:var(--paper);color:var(--ink);border:none;cursor:pointer;transition:opacity .2s}
+.nav-btn:hover{opacity:.8}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.nav-hamburger span{width:22px;height:1.5px;background:var(--paper);display:block;transition:all .3s}
+
+/* HERO */
+.hero{
+  display:grid;grid-template-columns:1fr 420px;
+  min-height:100vh;border-bottom:1px solid #1e1e1e;
+  padding-top:64px;
+}
+.hero-left{
+  padding:4rem 2.5rem;border-right:1px solid #1e1e1e;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.hero-label{font-family:var(--mono);font-size:11px;color:#444;letter-spacing:0.14em;margin-bottom:2.5rem;display:flex;align-items:center;gap:8px}
+.hero-label::before{content:'';width:24px;height:1px;background:#333;display:inline-block}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,9vw,9rem);line-height:.92;letter-spacing:-.01em;margin-bottom:2.5rem}
+.hero h1 .outline{-webkit-text-stroke:1px #333;color:transparent}
+.hero-desc{color:#555;font-size:15px;max-width:480px;line-height:1.7;margin-bottom:2.5rem;font-weight:300}
+.hero-actions{display:flex;gap:1rem;align-items:center}
+.btn-primary{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;padding:.75rem 1.8rem;background:var(--paper);color:var(--ink);border:none;cursor:pointer;transition:opacity .2s}
+.btn-primary:hover{opacity:.85}
+.btn-ghost{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:#555;transition:color .2s;background:none;border:none;cursor:pointer}
+.btn-ghost:hover{color:var(--paper)}
+.hero-status{display:flex;gap:2rem;margin-top:3rem;padding-top:2rem;border-top:1px solid #1a1a1a}
+.hero-status-item div:first-child{font-family:var(--mono);font-size:10px;color:#333;margin-bottom:4px}
+.hero-status-item div:last-child{font-size:12px;color:#555;display:flex;align-items:center;gap:6px}
+.dot-live{width:6px;height:6px;background:#3a7a3a;border-radius:50%;display:inline-block;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.hero-right{display:flex;flex-direction:column}
+.hero-logo-box{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  border-bottom:1px solid #1e1e1e;padding:3rem;position:relative;overflow:hidden;
+}
+.grid-bg{
+  position:absolute;inset:0;
+  background-image:linear-gradient(#1a1a1a 1px,transparent 1px),linear-gradient(90deg,#1a1a1a 1px,transparent 1px);
+  background-size:40px 40px;opacity:.6;
+}
+.hero-logo-inner{
+  position:relative;z-index:2;width:180px;height:180px;
+  background:#111;border:1px solid #2a2a2a;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-logo-inner img{width:130px;height:130px;filter:invert(1);object-fit:contain}
+.hero-logo-inner::before{content:'';position:absolute;inset:-12px;border:1px solid #222}
+.hero-logo-inner::after{content:'';position:absolute;inset:-24px;border:1px solid #1a1a1a}
+.hero-meta{display:grid;grid-template-columns:1fr 1fr}
+.hm{padding:1.25rem 1.5rem;border-right:1px solid #1e1e1e;border-top:1px solid #1e1e1e}
+.hm:nth-child(even){border-right:0}
+.hm-val{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;line-height:1;margin-bottom:2px}
+.hm-key{font-family:var(--mono);font-size:10px;color:#444;letter-spacing:.1em}
+
+/* TICKER */
+.strip{display:flex;align-items:center;overflow:hidden;border-bottom:1px solid #1e1e1e;background:#0e0e0e;padding:.9rem 0}
+.strip-inner{display:flex;gap:3rem;white-space:nowrap;animation:marquee 22s linear infinite}
+.strip-inner span{font-family:var(--mono);font-size:11px;color:#333;letter-spacing:.15em}
+.strip-inner span b{color:#555}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.section{padding:5rem 2.5rem}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:3rem;border-bottom:1px solid #1a1a1a;padding-bottom:1rem}
+.sec-tag{font-family:var(--mono);font-size:10px;color:#444;letter-spacing:.15em}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3.5rem);letter-spacing:.02em;line-height:1}
+.sec-title .dim{color:#333}
+
+/* SERVICES */
+.services{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #1a1a1a}
+.svc{padding:2rem;border-right:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a;transition:background .25s;cursor:default}
+.svc:hover{background:#0f0f0f}
+.svc:nth-child(3n){border-right:0}
+.svc:nth-last-child(-n+3){border-bottom:0}
+.svc-num{font-family:var(--mono);font-size:10px;color:#333;margin-bottom:1.5rem}
+.svc-icon{font-size:20px;margin-bottom:1rem}
+.svc h3{font-family:'Epilogue',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.6rem}
+.svc p{font-size:13px;color:#555;line-height:1.65}
+.svc-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:1rem}
+.tag{font-family:var(--mono);font-size:10px;color:#444;border:1px solid #222;padding:2px 8px;letter-spacing:.08em}
+
+/* STACK */
+.stack-section{background:#050505;padding:5rem 2.5rem;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a}
+.stack-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:#1a1a1a;border:1px solid #1a1a1a;margin-top:2.5rem}
+.tech{background:var(--ink);padding:1.5rem 1rem;text-align:center;transition:background .2s}
+.tech:hover{background:#0f0f0f}
+.tech-dot{width:8px;height:8px;background:#2a2a2a;border-radius:50%;margin:0 auto .75rem}
+.tech:hover .tech-dot{background:#555}
+.tech-name{font-family:var(--mono);font-size:11px;color:#555;letter-spacing:.08em;margin-top:.5rem}
+
+/* WORK */
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#1a1a1a;border:1px solid #1a1a1a;margin-top:2.5rem}
+.wc{background:var(--ink);padding:2.5rem;transition:background .25s;position:relative;overflow:hidden}
+.wc:hover{background:#0d0d0d}
+.wc-bk{position:absolute;bottom:-1rem;right:1rem;font-family:'Bebas Neue',sans-serif;font-size:8rem;color:#111;line-height:1;pointer-events:none}
+.wc-type{font-family:var(--mono);font-size:10px;color:#444;letter-spacing:.12em;margin-bottom:1.5rem}
+.wc h3{font-family:'Epilogue',sans-serif;font-weight:700;font-size:1.2rem;margin-bottom:.5rem}
+.wc-sub{font-size:13px;color:#555;margin-bottom:1rem;max-width:300px}
+.wc-stat{font-family:var(--mono);font-size:11px;color:#666;padding:.4rem .8rem;border:1px solid #222;display:inline-block;margin-bottom:1.5rem}
+
+/* PROCESS */
+.process-section{background:#050505;padding:5rem 2.5rem;border-top:1px solid #1a1a1a}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:3.5rem;position:relative}
+.process-steps::before{content:'';position:absolute;top:22px;left:12.5%;right:12.5%;height:.5px;background:#222}
+.process-step{text-align:center;padding:0 1.5rem}
+.step-num{width:44px;height:44px;border:.5px solid #333;background:#050505;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:13px;margin:0 auto 1.5rem;color:#666;position:relative;z-index:1}
+.process-step h4{font-family:'Epilogue',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:.6rem}
+.process-step p{font-size:13px;color:#555;line-height:1.6}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#1a1a1a;border:1px solid #1a1a1a;margin-top:2.5rem}
+.testi-card{background:var(--ink);padding:2rem}
+.testi-stars{color:#555;font-size:12px;margin-bottom:1rem;letter-spacing:2px}
+.testi-quote{font-size:14px;color:#777;line-height:1.7;margin-bottom:1.5rem;font-style:italic}
+.testi-name{font-family:var(--mono);font-size:11px;color:#888;letter-spacing:.08em}
+.testi-role{font-family:var(--mono);font-size:10px;color:#444;letter-spacing:.08em;margin-top:2px}
+
+/* PRICING */
+.pricing-section{padding:5rem 2.5rem;background:#050505;border-top:1px solid #1a1a1a}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#1a1a1a;border:1px solid #1a1a1a;margin-top:2.5rem}
+.plan{background:var(--ink);padding:2rem}
+.plan.featured{background:#0d0d0d;border:1px solid #2a2a2a}
+.plan-label{font-family:var(--mono);font-size:10px;color:#444;letter-spacing:.14em;margin-bottom:1rem}
+.plan-name{font-family:'Bebas Neue',sans-serif;font-size:2rem;margin-bottom:.5rem;letter-spacing:.04em}
+.plan-price{font-family:var(--mono);font-size:1.3rem;font-weight:500;margin-bottom:.3rem}
+.plan-cycle{font-size:12px;color:#555;margin-bottom:1.5rem}
+.plan-features{list-style:none;margin-bottom:2rem}
+.plan-features li{font-size:13px;color:#666;padding:.35rem 0;border-bottom:1px solid #161616;display:flex;align-items:center;gap:8px}
+.plan-features li::before{content:'→';font-family:var(--mono);font-size:10px;color:#333}
+.plan-features li.on{color:#999}
+.plan-features li.on::before{color:#666}
+.plan-btn{width:100%;font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding:.7rem;background:transparent;color:#555;border:1px solid #2a2a2a;cursor:pointer;transition:all .2s}
+.plan-btn:hover,.plan.featured .plan-btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+
+/* CONTACT */
+.contact-section{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #1a1a1a}
+.contact-left{padding:5rem 2.5rem;border-right:1px solid #1a1a1a}
+.contact-left h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,5rem);line-height:.95;margin-bottom:1.5rem}
+.contact-left h2 .dim{color:#2a2a2a}
+.contact-left p{color:#555;font-size:14px;max-width:340px;margin-bottom:2rem}
+.contact-detail{display:flex;align-items:center;gap:10px;margin-bottom:.75rem}
+.cd-label{font-family:var(--mono);font-size:10px;color:#444;letter-spacing:.1em;width:60px}
+.cd-val{font-size:13px;color:#666}
+.contact-right{padding:5rem 2.5rem}
+.form-field{margin-bottom:1.25rem}
+.form-field label{font-family:var(--mono);font-size:10px;color:#444;letter-spacing:.1em;display:block;margin-bottom:.4rem}
+.form-field input,.form-field textarea,.form-field select{
+  width:100%;background:#0d0d0d;border:1px solid #1e1e1e;color:var(--paper);
+  font-family:'Epilogue',sans-serif;font-size:13px;padding:.65rem .9rem;outline:none;transition:border-color .2s;
+}
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:#333}
+.form-field textarea{resize:vertical;min-height:80px}
+.form-field select option{background:#0d0d0d}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-submit{
+  width:100%;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  padding:.85rem;background:var(--paper);color:var(--ink);border:none;cursor:pointer;
+  margin-top:.5rem;transition:opacity .2s;
+}
+.form-submit:hover{opacity:.85}
+.form-submit:disabled{opacity:.5;cursor:not-allowed}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;z-index:999;
+  font-family:var(--mono);font-size:12px;letter-spacing:.08em;
+  padding:.85rem 1.5rem;border:1px solid #2a2a2a;
+  max-width:320px;transform:translateY(100px);opacity:0;
+  transition:all .35s cubic-bezier(.16,1,.3,1);
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{background:#0a1a0a;border-color:#2a4a2a;color:#6abf6a}
+.toast.error{background:#1a0a0a;border-color:#4a2a2a;color:#bf6a6a}
+
+/* FOOTER */
+footer{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 2.5rem;border-top:1px solid #1a1a1a;flex-wrap:wrap;gap:1rem}
+.footer-logo{display:flex;align-items:center;gap:8px}
+.footer-logo img{width:20px;height:20px;filter:invert(1);opacity:.3}
+.footer-logo span{font-family:var(--mono);font-size:10px;color:#333;letter-spacing:.1em}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{font-family:var(--mono);font-size:10px;color:#333;letter-spacing:.08em;transition:color .2s}
+.footer-links a:hover{color:#777}
+
+/* MOBILE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+  .services{grid-template-columns:1fr 1fr}
+  .svc:nth-child(3n){border-right:1px solid #1a1a1a}
+  .svc:nth-child(2n){border-right:0}
+  .stack-grid{grid-template-columns:repeat(3,1fr)}
+  .work-grid{grid-template-columns:1fr}
+  .contact-section{grid-template-columns:1fr}
+  .contact-left{border-right:none;border-bottom:1px solid #1a1a1a;padding:3rem 1.5rem}
+  .contact-right{padding:3rem 1.5rem}
+  .pricing-grid{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr 1fr;gap:2rem}
+  .process-steps::before{display:none}
+  .testi-grid{grid-template-columns:1fr}
+  .section{padding:3.5rem 1.5rem}
+  nav{padding:1rem 1.5rem}
+  .hero-left{padding:3rem 1.5rem}
+  footer{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:560px){
+  .services{grid-template-columns:1fr}
+  .svc:nth-child(n){border-right:0}
+  .form-row{grid-template-columns:1fr}
+  .hero h1{font-size:clamp(3.5rem,15vw,5rem)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nl">
+    <img class="nl-logo" src="logo.png" alt="KS Solutions">
+    <span class="nl-name"><b>KS</b> SOLUTIONS</span>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">START PROJECT →</button>
+  <div class="nav-hamburger" onclick="toggleMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div>
+      <div class="hero-label">WEB DEVELOPMENT AGENCY · JOHANNESBURG</div>
+      <h1>WE<br>CODE<br><span class="outline">THE</span><br>WEB</h1>
+      <p class="hero-desc">Full-stack web development, custom applications, and digital systems engineered for performance, scale, and results. No templates. No shortcuts.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">VIEW OUR WORK</button>
+        <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">→ TALK TO US</button>
+      </div>
+    </div>
+    <div class="hero-status">
+      <div class="hero-status-item">
+        <div>CURRENTLY</div>
+        <div><span class="dot-live"></span>Taking on new projects</div>
+      </div>
+      <div class="hero-status-item">
+        <div>RESPONSE TIME</div>
+        <div>&lt; 24 hours</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-logo-box">
+      <div class="grid-bg"></div>
+      <div class="hero-logo-inner">
+        <img src="logo.png" alt="KS Solutions">
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div class="hm"><div class="hm-val">120+</div><div class="hm-key">PROJECTS SHIPPED</div></div>
+      <div class="hm"><div class="hm-val">98%</div><div class="hm-key">ON-TIME DELIVERY</div></div>
+      <div class="hm"><div class="hm-val">6yr</div><div class="hm-key">IN BUSINESS</div></div>
+      <div class="hm"><div class="hm-val">40+</div><div class="hm-key">ACTIVE CLIENTS</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="strip">
+  <div class="strip-inner">
+    <span><b>REACT</b></span><span>·</span><span><b>NEXT.JS</b></span><span>·</span><span><b>NODE.JS</b></span><span>·</span><span><b>TYPESCRIPT</b></span><span>·</span><span><b>POSTGRES</b></span><span>·</span><span><b>AWS</b></span><span>·</span><span><b>FIGMA</b></span><span>·</span><span><b>TAILWIND</b></span><span>·</span><span><b>PRISMA</b></span><span>·</span><span><b>STRIPE</b></span><span>·</span><span><b>VERCEL</b></span><span>·</span><span><b>DOCKER</b></span><span>·</span>
+    <span><b>REACT</b></span><span>·</span><span><b>NEXT.JS</b></span><span>·</span><span><b>NODE.JS</b></span><span>·</span><span><b>TYPESCRIPT</b></span><span>·</span><span><b>POSTGRES</b></span><span>·</span><span><b>AWS</b></span><span>·</span><span><b>FIGMA</b></span><span>·</span><span><b>TAILWIND</b></span><span>·</span><span><b>PRISMA</b></span><span>·</span><span><b>STRIPE</b></span><span>·</span><span><b>VERCEL</b></span><span>·</span><span><b>DOCKER</b></span><span>·</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="sec-head">
+    <span class="sec-tag">// WHAT WE BUILD</span>
+    <span class="sec-title">SERVICES <span class="dim">WE OFFER</span></span>
+  </div>
+  <div class="services">
+    <div class="svc"><div class="svc-num">01</div><div class="svc-icon">⬛</div><h3>Custom Web Applications</h3><p>Bespoke full-stack apps built from scratch. From internal tools to SaaS platforms — architected to scale from day one.</p><div class="svc-tags"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Node</span></div></div>
+    <div class="svc"><div class="svc-num">02</div><div class="svc-icon">◻</div><h3>E-Commerce Development</h3><p>High-converting online stores with custom checkout flows, payment integrations, and inventory systems. Built to sell.</p><div class="svc-tags"><span class="tag">Shopify</span><span class="tag">WooCommerce</span><span class="tag">Custom</span></div></div>
+    <div class="svc"><div class="svc-num">03</div><div class="svc-icon">▪</div><h3>API & Backend Systems</h3><p>RESTful and GraphQL APIs, microservices, and database architecture that powers your product reliably at any load.</p><div class="svc-tags"><span class="tag">REST</span><span class="tag">GraphQL</span><span class="tag">PostgreSQL</span></div></div>
+    <div class="svc"><div class="svc-num">04</div><div class="svc-icon">▫</div><h3>Website Design & Dev</h3><p>Marketing sites and landing pages that convert. Pixel-perfect execution with top Lighthouse scores.</p><div class="svc-tags"><span class="tag">Figma</span><span class="tag">Webflow</span><span class="tag">Custom HTML</span></div></div>
+    <div class="svc"><div class="svc-num">05</div><div class="svc-icon">▬</div><h3>CMS Integration</h3><p>Headless CMS setups that give your team full content control without touching code.</p><div class="svc-tags"><span class="tag">Sanity</span><span class="tag">Contentful</span><span class="tag">Strapi</span></div></div>
+    <div class="svc"><div class="svc-num">06</div><div class="svc-icon">■</div><h3>Maintenance & DevOps</h3><p>CI/CD pipelines, cloud infrastructure, performance monitoring, and ongoing retainer support.</p><div class="svc-tags"><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">CI/CD</span></div></div>
+  </div>
+</section>
+
+<!-- STACK -->
+<div class="stack-section">
+  <div class="sec-head">
+    <span class="sec-tag">// OUR TOOLKIT</span>
+    <span class="sec-title">TECH <span class="dim">STACK</span></span>
+  </div>
+  <div class="stack-grid">
+    <div class="tech"><div class="tech-dot"></div><div class="tech-name">REACT</div></div>
+    <div class="tech"><div class="tech-dot"></div><div class="tech-name">NEXT.JS</div></div>
+    <div class="tech"><div class="tech-dot"></div><div class="tech-name">NODE.JS</div></div>
+    <div class="tech"><div class="tech-dot"></div><div class="tech-name">TYPESCRIPT</div></div>
+    <div class="tech"><div class="tech-dot"></div><div class="tech-name">TAILWIND</div></div>
+    <div class="tech"><div class="tech-dot"></div><div class="tech-name">PRISMA</div></div>
+    <div class="tech"><div class="tech-dot"></div><div class="tech-name">POSTGRES</div></div>
+    <div class="tech"><div class="tech-dot"></div><div class="tech-name">REDIS</div></div>
+    <div class="tech"><div class="tech-dot"></div><div class="tech-name">AWS</div></div>
+    <div class="tech"><div class="tech-dot"></div><div class="tech-name">VERCEL</div></div>
+    <div class="tech"><div class="tech-dot"></div><div class="tech-name">DOCKER</div></div>
+    <div class="tech"><div class="tech-dot"></div><div class="tech-name">FIGMA</div></div>
+  </div>
+</div>
+
+<!-- WORK -->
+<section class="section" id="work">
+  <div class="sec-head">
+    <span class="sec-tag">// RECENT BUILDS</span>
+    <span class="sec-title">SELECTED <span class="dim">WORK</span></span>
+  </div>
+  <div class="work-grid" id="projects-grid">
+    <div class="wc"><div class="wc-bk">01</div><div class="wc-type">FINTECH · WEB APP · 2025</div><h3>NovaPay Platform</h3><div class="wc-sub">Real-time payments dashboard processing R50M+ monthly. React frontend, Node.js microservices, AWS.</div><div class="wc-stat">↑ 340% transaction throughput</div></div>
+    <div class="wc"><div class="wc-bk">02</div><div class="wc-type">RETAIL · E-COMMERCE · 2025</div><h3>Terrain Apparel Store</h3><div class="wc-sub">Headless Shopify + Next.js. Sub-1s load time and 3× conversion uplift within 90 days.</div><div class="wc-stat">↑ 3× revenue in 90 days</div></div>
+    <div class="wc"><div class="wc-bk">03</div><div class="wc-type">HEALTHCARE · SaaS · 2024</div><h3>CareTrack Web App</h3><div class="wc-sub">Patient care coordination SaaS across 12 Gauteng clinics. Multi-tenant, HIPAA-aligned.</div><div class="wc-stat">12 clinics · 4,000+ patients</div></div>
+    <div class="wc"><div class="wc-bk">04</div><div class="wc-type">LOGISTICS · DASHBOARD · 2024</div><h3>FleetOps Dashboard</h3><div class="wc-sub">Real-time fleet tracking and dispatch. WebSocket live map, driver app, reporting suite.</div><div class="wc-stat">220+ vehicles tracked live</div></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="process">
+  <div class="sec-head">
+    <span class="sec-tag">// HOW WE WORK</span>
+    <span class="sec-title">OUR <span class="dim">PROCESS</span></span>
+  </div>
+  <div class="process-steps">
+    <div class="process-step"><div class="step-num">01</div><h4>Discover</h4><p>We learn your goals, users, and competitive landscape to define a clear direction.</p></div>
+    <div class="process-step"><div class="step-num">02</div><h4>Design</h4><p>Wireframes and prototypes refined through collaborative feedback cycles.</p></div>
+    <div class="process-step"><div class="step-num">03</div><h4>Build</h4><p>Clean, scalable code delivered in sprints with full transparency at every step.</p></div>
+    <div class="process-step"><div class="step-num">04</div><h4>Launch</h4><p>Rigorous QA, smooth deployment, and ongoing support to keep you moving.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="sec-head">
+    <span class="sec-tag">// CLIENT FEEDBACK</span>
+    <span class="sec-title">WHAT CLIENTS <span class="dim">SAY</span></span>
+  </div>
+  <div class="testi-grid" id="testimonials-grid">
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"KS Solutions delivered a platform handling millions in daily transactions — on time and under budget. Exceptional."</p><div class="testi-name">SIPHO NDLOVU</div><div class="testi-role">CTO · NovaPay</div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"We saw a 3× increase in revenue within 90 days of launching. The team understood our brand and executed flawlessly."</p><div class="testi-name">LERATO DLAMINI</div><div class="testi-role">Head of Digital · Terrain Apparel</div></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="sec-head">
+    <span class="sec-tag">// INVESTMENT</span>
+    <span class="sec-title">PRICING <span class="dim">PLANS</span></span>
+  </div>
+  <div class="pricing-grid">
+    <div class="plan">
+      <div class="plan-label">STARTER</div>
+      <div class="plan-name">Launch</div>
+      <div class="plan-price">From R15,000</div>
+      <div class="plan-cycle">one-time project</div>
+      <ul class="plan-features">
+        <li class="on">Marketing website (up to 6 pages)</li>
+        <li class="on">Mobile responsive design</li>
+        <li class="on">CMS integration</li>
+        <li class="on">Contact form + basic SEO</li>
+        <li>Custom web application</li>
+        <li>API development</li>
+        <li>Priority support</li>
+      </ul>
+      <button class="plan-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">GET STARTED →</button>
+    </div>
+    <div class="plan featured">
+      <div class="plan-label">MOST POPULAR</div>
+      <div class="plan-name">Growth</div>
+      <div class="plan-price">From R45,000</div>
+      <div class="plan-cycle">one-time project</div>
+      <ul class="plan-features">
+        <li class="on">Full-stack web application</li>
+        <li class="on">Custom UI/UX design</li>
+        <li class="on">Database architecture</li>
+        <li class="on">REST or GraphQL API</li>
+        <li class="on">Auth + user management</li>
+        <li class="on">AWS/Vercel deployment</li>
+        <li>Ongoing retainer</li>
+      </ul>
+      <button class="plan-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">START PROJECT →</button>
+    </div>
+    <div class="plan">
+      <div class="plan-label">ENTERPRISE</div>
+      <div class="plan-name">Scale</div>
+      <div class="plan-price">Custom quote</div>
+      <div class="plan-cycle">retainer or project</div>
+      <ul class="plan-features">
+        <li class="on">Everything in Growth</li>
+        <li class="on">Dedicated dev team</li>
+        <li class="on">CI/CD pipeline setup</li>
+        <li class="on">SLA & uptime guarantee</li>
+        <li class="on">Monthly retainer support</li>
+        <li class="on">Performance monitoring</li>
+        <li class="on">Priority 24hr response</li>
+      </ul>
+      <button class="plan-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">LET'S TALK →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-left">
+    <h2>LET'S<br>BUILD<br><span class="dim">SOMETHING</span><br>GREAT</h2>
+    <p>Tell us about your project. We'll get back to you within 24 hours with a plan and a quote.</p>
+    <div class="contact-detail"><span class="cd-label">EMAIL</span><span class="cd-val">katlegosesinyi142@gmail.com</span></div>
+    <div class="contact-detail"><span class="cd-label">PHONE</span><span class="cd-val">+27 63 302 2058</span></div>
+    <div class="contact-detail"><span class="cd-label">BASED</span><span class="cd-val">Johannesburg, South Africa</span></div>
+  </div>
+  <div class="contact-right">
+    <form id="contact-form" onsubmit="submitEnquiry(event)">
+      <div class="form-row">
+        <div class="form-field"><label>YOUR NAME *</label><input type="text" id="f-name" placeholder="Jane Smith" required></div>
+        <div class="form-field"><label>EMAIL ADDRESS *</label><input type="email" id="f-email" placeholder="jane@company.com" required></div>
+      </div>
+      <div class="form-field"><label>PHONE NUMBER</label><input type="tel" id="f-phone" placeholder="+27 82 000 0000"></div>
+      <div class="form-field">
+        <label>PROJECT TYPE *</label>
+        <select id="f-type" required>
+          <option value="" disabled selected>Select a service</option>
+          <option>Web Application</option>
+          <option>E-Commerce Store</option>
+          <option>Marketing Website</option>
+          <option>API / Backend</option>
+          <option>Mobile App</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>BUDGET RANGE *</label>
+        <select id="f-budget" required>
+          <option value="" disabled selected>Select a budget</option>
+          <option>R10,000 – R25,000</option>
+          <option>R25,000 – R60,000</option>
+          <option>R60,000 – R150,000</option>
+          <option>R150,000+</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>TIMELINE</label>
+        <select id="f-timeline">
+          <option value="">Flexible</option>
+          <option>ASAP</option>
+          <option>1–2 months</option>
+          <option>3–6 months</option>
+          <option>6+ months</option>
+        </select>
+      </div>
+      <div class="form-field"><label>PROJECT DESCRIPTION *</label><textarea id="f-desc" rows="4" placeholder="Tell us what you need built, your goals, and any technical requirements..." required></textarea></div>
+      <button type="submit" class="form-submit" id="submit-btn">SEND MESSAGE →</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="KS">
+    <span>© 2026 KS SOLUTIONS · ALL RIGHTS RESERVED</span>
+  </div>
+  <div class="footer-links">
+    <a href="https://github.com/kssolutions" target="_blank">GitHub</a>
+    <a href="https://linkedin.com/company/kssolutions" target="_blank">LinkedIn</a>
+    <a href="https://instagram.com/kssolutions" target="_blank">Instagram</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ─── CONFIG ───────────────────────────────────────────
+  // This points to your own backend running on the same server
+  const API = '/api'
+
+  // ─── TOAST ────────────────────────────────────────────
+  function showToast(msg, type = 'success') {
+    const t = document.getElementById('toast')
+    t.textContent = msg
+    t.className = `toast ${type} show`
+    setTimeout(() => t.classList.remove('show'), 4500)
+  }
+
+  // ─── SUBMIT ENQUIRY FORM ──────────────────────────────
+  async function submitEnquiry(e) {
+    e.preventDefault()
+    const btn = document.getElementById('submit-btn')
+    btn.disabled = true
+    btn.textContent = 'SENDING...'
+
+    const body = {
+      name: document.getElementById('f-name').value.trim(),
+      email: document.getElementById('f-email').value.trim(),
+      phone: document.getElementById('f-phone').value.trim() || undefined,
+      projectType: document.getElementById('f-type').value,
+      budget: document.getElementById('f-budget').value,
+      timeline: document.getElementById('f-timeline').value || undefined,
+      description: document.getElementById('f-desc').value.trim(),
+    }
+
+    try {
+      const res = await fetch(`${API}/enquiries`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      })
+      const data = await res.json()
+      if (res.ok) {
+        showToast('✓ Message sent! We\'ll be in touch within 24 hours.', 'success')
+        document.getElementById('contact-form').reset()
+      } else {
+        const msg = data.details ? data.details.map(d => d.message).join(', ') : data.error
+        showToast('✗ ' + msg, 'error')
+      }
+    } catch {
+      showToast('✗ Could not connect. Please email us directly.', 'error')
+    } finally {
+      btn.disabled = false
+      btn.textContent = 'SEND MESSAGE →'
+    }
+  }
+
+  // ─── MOBILE MENU ──────────────────────────────────────
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links')
+    const open = links.style.display === 'flex'
+    links.style.cssText = open
+      ? ''
+      : 'display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:#0b0b0b;padding:1.5rem 2rem;border-bottom:1px solid #1e1e1e;gap:1.5rem;z-index:99'
+    links.querySelectorAll('a').forEach(a => {
+      a.onclick = () => { links.style.display = 'none' }
+    })
+  }
+
+  // ─── LOAD LIVE DATA (graceful fallback to static) ─────
+  async function loadProjects() {
+    try {
+      const res = await fetch(`${API}/projects`)
+      if (!res.ok) return
+      const projects = await res.json()
+      if (!projects.length) return
+      const grid = document.getElementById('projects-grid')
+      grid.innerHTML = projects.map((p, i) => `
+        <div class="wc">
+          <div class="wc-bk">0${i + 1}</div>
+          <div class="wc-type">${p.tags?.[0] || p.type} · ${p.year}</div>
+          <h3>${p.title}</h3>
+          <div class="wc-sub">${p.shortDesc || p.description.substring(0, 120)}...</div>
+          ${p.metrics?.[0] ? `<div class="wc-stat">↑ ${p.metrics[0].value} ${p.metrics[0].label}</div>` : ''}
+        </div>
+      `).join('')
+    } catch { /* use static fallback */ }
+  }
+
+  async function loadTestimonials() {
+    try {
+      const res = await fetch(`${API}/testimonials`)
+      if (!res.ok) return
+      const items = await res.json()
+      if (!items.length) return
+      const grid = document.getElementById('testimonials-grid')
+      grid.innerHTML = items.map(t => `
+        <div class="testi-card">
+          <div class="testi-stars">${'★'.repeat(t.rating || 5)}</div>
+          <p class="testi-quote">"${t.quote}"</p>
+          <div class="testi-name">${t.name.toUpperCase()}</div>
+          <div class="testi-role">${t.role} · ${t.company}</div>
+        </div>
+      `).join('')
+    } catch { /* use static fallback */ }
+  }
+
+  async function loadSettings() {
+    try {
+      const res = await fetch(`${API}/settings`)
+      if (!res.ok) return
+      const s = await res.json()
+      document.querySelectorAll('[data-email]').forEach(el => el.textContent = s.email)
+      document.querySelectorAll('[data-phone]').forEach(el => el.textContent = s.phone)
+    } catch {}
+  }
+
+  // Run on load
+  loadProjects()
+  loadTestimonials()
+  loadSettings()
+</script>
+</body>
+</html>

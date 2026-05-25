@@ -1,0 +1,27 @@
+{
+  "name": "ks-solutions-backend",
+  "version": "1.0.0",
+  "description": "KS Solutions Web Agency — REST API Backend",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "seed": "node src/seed.js"
+  },
+  "author": "KS Solutions",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.5.2",
+    "express-validator": "^7.3.2",
+    "helmet": "^8.2.0",
+    "jsonwebtoken": "^9.0.3",
+    "lowdb": "^3.0.0",
+    "nodemailer": "^8.0.7",
+    "uuid": "^14.0.0"
+  }
+}
