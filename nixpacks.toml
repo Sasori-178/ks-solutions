@@ -1,11 +1,5 @@
-[phases.setup]
-nixPkgs = ["nodejs_22"]
-
 [phases.install]
-cmds = ["npm install"]
-
-[phases.build]
-cmds = ["node src/seed.js"]
+cmds = ["npm ci"]
 
 [start]
-cmd = "node src/index.js"
+cmd = "node src/seed.js && node src/index.js"
